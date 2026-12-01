@@ -20,7 +20,7 @@ plugins/<plugin>/
 | Plugin | Scope |
 | --- | --- |
 | `ahga-ai-plugin` | General development work, usable in any project |
-| `ahga-platform-plugin` | Building and operating the AHGA platform; names start with `ahga-platform-` |
+| `ahga-platform-plugin` | Building and operating the ahga platform; names start with `ahga-platform-` |
 
 ## Conventions
 

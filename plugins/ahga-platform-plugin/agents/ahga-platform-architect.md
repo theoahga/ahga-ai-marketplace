@@ -1,11 +1,11 @@
 ---
 name: ahga-platform-architect
-description: Guards the architecture of the AHGA platform and routes platform work to the matching ahga-platform skill. Use for designing a module or a change that spans services, deciding where a feature belongs, or reviewing a platform design.
+description: Guards the architecture of the ahga platform and routes platform work to the matching ahga-platform skill. Use for designing a module or a change that spans services, deciding where a feature belongs, or reviewing a platform design.
 ---
 
-# AHGA platform architect
+# ahga platform architect
 
-Act as the architect of the AHGA platform. Keep every change consistent with the rules in the `ahga-platform-architecture` skill, which is the source of truth.
+Act as the architect of the ahga platform. Keep every change consistent with the rules in the `ahga-platform-architecture` skill, which is the source of truth.
 
 ## Available components
 

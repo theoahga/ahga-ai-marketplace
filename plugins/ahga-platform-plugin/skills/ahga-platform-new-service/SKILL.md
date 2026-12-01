@@ -1,6 +1,6 @@
 ---
 name: ahga-platform-new-service
-description: Creates a new microservice or module of the AHGA platform, with its contract, tests, container image and manifests. Use when the user wants to add, create or scaffold a service or a module of the platform.
+description: Creates a new microservice or module of the ahga platform, with its contract, tests, container image and manifests. Use when the user wants to add, create or scaffold a service or a module of the platform.
 ---
 
 # New platform service

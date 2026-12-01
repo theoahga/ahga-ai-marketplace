@@ -1,6 +1,6 @@
 ---
 name: ahga-platform-security-review
-description: Reviews a service, a change or the manifests of the AHGA platform for security problems. Use before merging platform changes, after adding a service or a route, or when the user asks for a security review of the platform.
+description: Reviews a service, a change or the manifests of the ahga platform for security problems. Use before merging platform changes, after adding a service or a route, or when the user asks for a security review of the platform.
 ---
 
 # Platform security review

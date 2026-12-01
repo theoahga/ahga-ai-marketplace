@@ -1,6 +1,6 @@
 ---
 name: ahga-platform-kubernetes
-description: Writes and reviews the Kubernetes manifests of AHGA platform services with a hardened baseline, network policies and ingress. Use when adding, changing or reviewing a Deployment, Service, Ingress, NetworkPolicy, scheduled job or Kustomize file of the platform.
+description: Writes and reviews the Kubernetes manifests of ahga platform services with a hardened baseline, network policies and ingress. Use when adding, changing or reviewing a Deployment, Service, Ingress, NetworkPolicy, scheduled job or Kustomize file of the platform.
 ---
 
 # Platform Kubernetes manifests

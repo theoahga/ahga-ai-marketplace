@@ -20,7 +20,7 @@ General development work, usable in any project.
 
 ### `ahga-platform-plugin`
 
-Building and operating the AHGA platform, a self-hosted portal made of microservices on Kubernetes.
+Building and operating the ahga platform, a self-hosted portal made of microservices on Kubernetes.
 
 | Component | Type | Purpose |
 | --- | --- | --- |

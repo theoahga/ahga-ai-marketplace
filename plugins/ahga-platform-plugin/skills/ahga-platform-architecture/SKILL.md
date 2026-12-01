@@ -1,11 +1,11 @@
 ---
 name: ahga-platform-architecture
-description: Defines the architecture rules of the AHGA platform - services, ownership, authentication, data, network exposure and domains. Use before designing, building or reviewing anything in the platform, or to change one of these rules.
+description: Defines the architecture rules of the ahga platform - services, ownership, authentication, data, network exposure and domains. Use before designing, building or reviewing anything in the platform, or to change one of these rules.
 ---
 
-# AHGA platform architecture
+# ahga platform architecture
 
-The AHGA platform is a self-hosted personal portal for a few invited users. It runs in a browser and installs on a phone home screen. Features are modules (job search, news, later personal finance) that are enabled user by user.
+The ahga platform is a self-hosted personal portal for a few invited users. Its name is always written in lowercase: ahga. It runs in a browser and installs on a phone home screen. Features are modules (job search, news, later personal finance) that are enabled user by user.
 
 These rules apply to every change. To change a rule, update this skill in its own pull request and give the reason.
 

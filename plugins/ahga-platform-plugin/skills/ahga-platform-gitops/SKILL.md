@@ -1,6 +1,6 @@
 ---
 name: ahga-platform-gitops
-description: Manages deployment of the AHGA platform with Flux and secrets encrypted with SOPS. Use when bootstrapping the cluster, registering a service, releasing or rolling back a version, or creating, rotating or fixing an encrypted secret.
+description: Manages deployment of the ahga platform with Flux and secrets encrypted with SOPS. Use when bootstrapping the cluster, registering a service, releasing or rolling back a version, or creating, rotating or fixing an encrypted secret.
 ---
 
 # Platform GitOps
