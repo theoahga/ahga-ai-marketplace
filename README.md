@@ -4,6 +4,10 @@ A tool-agnostic collection of agents and skills, written as plain Markdown. It a
 
 ## Contents
 
+### `ahga-ai-plugin`
+
+General development work, usable in any project.
+
 | Component | Type | Purpose |
 | --- | --- | --- |
 | `ahga-agent` | Agent | Main agent that routes each request to the matching `ahga-*` skill or agent |
@@ -12,7 +16,20 @@ A tool-agnostic collection of agents and skills, written as plain Markdown. It a
 | `ahga-branch` | Skill | Create a branch named `<story>/<type>-<description>` |
 | `ahga-pull-request` | Skill | Write a pull request title and description from branch changes |
 | `ahga-add-component` | Skill | Add a new `ahga-*` agent or skill to this repository |
-| `ahga-bump-plugin-version` | Skill | Increment the plugin version once per pull request |
+| `ahga-bump-plugin-version` | Skill | Increment the version of each changed plugin once per pull request |
+
+### `ahga-platform-plugin`
+
+Building and operating the ahga platform, a self-hosted portal made of microservices on Kubernetes.
+
+| Component | Type | Purpose |
+| --- | --- | --- |
+| `ahga-platform-architect` | Agent | Guard the platform architecture and route platform work |
+| `ahga-platform-architecture` | Skill | Architecture rules: services, authentication, data, domains |
+| `ahga-platform-new-service` | Skill | Create a microservice with contract, tests, image and manifests |
+| `ahga-platform-kubernetes` | Skill | Hardened Kubernetes manifests, with templates |
+| `ahga-platform-gitops` | Skill | Deployment with Flux and secrets encrypted with SOPS |
+| `ahga-platform-security-review` | Skill | Security review of a service, a change or the manifests |
 
 Every component is named `ahga-<name>`.
 
@@ -21,7 +38,7 @@ Every component is named `ahga-<name>`.
 ```text
 AGENTS.md                           Conventions for any AI assistant
 plugins/
-  ahga-ai-plugin/
+  <plugin>/                         ahga-ai-plugin, ahga-platform-plugin
     agents/ahga-<name>.md           Agents (name + description frontmatter)
     skills/ahga-<name>/SKILL.md     Skills (name + description frontmatter)
     .claude-plugin/plugin.json      Claude Code adapter
@@ -32,16 +49,17 @@ The agent and skill files use only `name` and `description` in their frontmatter
 
 ## Use with any tool
 
-Copy or link the files from `plugins/ahga-ai-plugin/agents/` and `plugins/ahga-ai-plugin/skills/` into the location your tool reads agents or skills from. Check your tool's documentation for that location and for the frontmatter fields it accepts.
+Copy or link the files from `plugins/<plugin>/agents/` and `plugins/<plugin>/skills/` into the location your tool reads agents or skills from. Check your tool's documentation for that location and for the frontmatter fields it accepts.
 
 ## Use with Claude Code
 
 ```text
 /plugin marketplace add theoahga/ahga-ai-marketplace
 /plugin install ahga-ai-plugin@ahga-ai-marketplace
+/plugin install ahga-platform-plugin@ahga-ai-marketplace
 ```
 
-To try it from a local clone, replace `theoahga/ahga-ai-marketplace` with the folder path. Components are then invoked as `ahga-ai-plugin:ahga-<name>`.
+To try it from a local clone, replace `theoahga/ahga-ai-marketplace` with the folder path. Components are then invoked as `<plugin>:ahga-<name>`.
 
 To use `ahga-agent` as the main agent of a session:
 
@@ -61,4 +79,4 @@ To validate the Claude Code adapter:
 claude plugin validate .
 ```
 
-Bump `version` in `plugins/ahga-ai-plugin/.claude-plugin/plugin.json` in every pull request, following `plugins/ahga-ai-plugin/skills/ahga-bump-plugin-version/SKILL.md`: users only receive an update when the version changes.
+Bump `version` in `plugins/<plugin>/.claude-plugin/plugin.json` for every plugin a pull request changes, following `plugins/ahga-ai-plugin/skills/ahga-bump-plugin-version/SKILL.md`: users only receive an update when the version changes.
