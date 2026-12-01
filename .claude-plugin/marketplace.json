@@ -13,6 +13,12 @@
       "source": "./plugins/ahga-ai-plugin",
       "description": "AHGA agents and skills for everyday development",
       "category": "productivity"
+    },
+    {
+      "name": "ahga-platform-plugin",
+      "source": "./plugins/ahga-platform-plugin",
+      "description": "Agents and skills to build, deploy and secure the AHGA platform",
+      "category": "development"
     }
   ]
 }
