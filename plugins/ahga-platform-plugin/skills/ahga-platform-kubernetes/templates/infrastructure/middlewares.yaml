@@ -1,17 +1,11 @@
+# Middlewares of the portal ingress. The portal is one origin: there is no cross-origin middleware.
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: cors
-  namespace: ahga-platform
+  name: security-headers
+  namespace: ahga-portal
 spec:
   headers:
-    accessControlAllowOriginList:
-      - https://app.<platform-domain>
-    accessControlAllowCredentials: true
-    accessControlAllowMethods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
-    accessControlAllowHeaders: ["Content-Type"]
-    accessControlMaxAge: 600
-    addVaryHeader: true
     stsSeconds: 31536000
     contentTypeNosniff: true
 ---
@@ -19,7 +13,7 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: rate-limit
-  namespace: ahga-platform
+  namespace: ahga-portal
 spec:
   rateLimit:
     average: 20
@@ -29,11 +23,16 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: forward-auth
-  namespace: ahga-platform
+  namespace: ahga-portal
 spec:
   forwardAuth:
-    address: http://identity.ahga-platform.svc.cluster.local:8080/internal/forward-auth
+    address: http://identity.ahga-portal.svc.cluster.local:8080/internal/forward-auth
+    # The ingress sets X-Forwarded-Host, X-Forwarded-Uri and X-Forwarded-Method itself.
     trustForwardHeader: false
+    # identity reads the session cookie and, for state changes, the origin. Nothing else.
+    authRequestHeaders:
+      - Cookie
+      - Origin
     # Replaces any Authorization header sent by the client.
     authResponseHeaders:
       - Authorization
@@ -42,9 +41,21 @@ apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
   name: strip-cookie
-  namespace: ahga-platform
+  namespace: ahga-portal
 spec:
   headers:
     customRequestHeaders:
       # An empty value removes the header.
       Cookie: ""
+---
+# Answers 403 to everybody: 192.0.2.0/32 is a documentation address that no client has. Used by the
+# rules that catch the state-changing requests whose origin is not the web app.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: reject
+  namespace: ahga-portal
+spec:
+  ipAllowList:
+    sourceRange:
+      - 192.0.2.0/32

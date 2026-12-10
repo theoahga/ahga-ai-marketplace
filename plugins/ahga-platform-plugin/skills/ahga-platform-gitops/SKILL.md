@@ -5,24 +5,35 @@ description: Manages deployment of the ahga platform with Flux and secrets encry
 
 # Platform GitOps
 
-The repository describes the cluster. Flux applies it. A change reaches the cluster through a reviewed commit, not through a manual command.
+The repositories describe the cluster. Flux applies them. A change reaches the cluster through a reviewed commit, not through a manual command.
 
 ## Layout
 
+Flux is installed from `ahga-infra`, which declares one Git source per application repository and the Flux `Kustomization` objects that apply them.
+
 ```text
-clusters/<cluster>/infrastructure.yaml   Flux Kustomization for deploy/infrastructure
-clusters/<cluster>/apps.yaml             Flux Kustomization for the services, depends on infrastructure
-deploy/apps/<service>/base/
-deploy/apps/<service>/production/        Image version and environment values
-.sops.yaml                               Encryption rules, public key only
+ahga-infra
+  clusters/<cluster>/flux-system/          Written by the Flux bootstrap
+  clusters/<cluster>/infrastructure.yaml   Cluster-wide configuration: issuer, operators, backup destination
+  clusters/<cluster>/<application>.yaml    Git source of one application repository and its Kustomizations
+  infrastructure/                          The cluster-wide manifests
+  .sops.yaml                               Encryption rules, public key only
+
+ahga-portal, ahga-<site>
+  deploy/infrastructure/                   Namespace and resources of the application
+  deploy/apps/<service>/base/
+  deploy/apps/<service>/production/        Image version and environment values
+  .sops.yaml                               Encryption rules, public key only
 ```
 
-Each Flux `Kustomization` sets `prune: true`, waits for health and declares what it depends on. A service that uses secrets sets SOPS decryption.
+Each Flux `Kustomization` sets `prune: true`, waits for health and declares what it depends on. The infrastructure of an application depends on the cluster-wide infrastructure, and each service depends on the infrastructure of its application. A service that uses secrets sets SOPS decryption. Each Git source uses its own read-only deploy key.
+
+To register an application, add its file in `ahga-infra/clusters/<cluster>/`, with a Git source and one Kustomization for its infrastructure and one per service.
 
 ## Bootstrap (once)
 
 1. Check that the cluster is the intended one and show its name before changing it.
-2. Install Flux with a read-only deploy key on the repository.
+2. Install Flux from `ahga-infra` with a read-only deploy key, then give each application repository its own read-only deploy key.
 3. Create an age key outside the repository. Store the private key in the cluster as the decryption secret of Flux, and keep an offline copy. Losing it makes every encrypted secret unreadable.
 4. Put only the public key in `.sops.yaml`, encrypting the `data` and `stringData` fields of files named `*.sops.yaml`.
 
