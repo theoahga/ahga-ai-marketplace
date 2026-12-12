@@ -17,7 +17,7 @@ spec:
     metadata:
       labels:
         app.kubernetes.io/name: <service>
-        app.kubernetes.io/part-of: ahga-platform
+        app.kubernetes.io/part-of: ahga-portal
         # Remove when the service has no database.
         ahga.platform/db-client: "true"
     spec:

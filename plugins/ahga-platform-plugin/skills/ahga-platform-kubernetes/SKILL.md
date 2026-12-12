@@ -22,11 +22,11 @@ Copy the files of the `templates/` folder next to this skill, then replace every
 | `<image>` | Full image reference with an immutable tag or a digest |
 | `<platform-domain>` | Domain of the platform, set per environment |
 
-The templates assume the namespace `ahga-platform` and Traefik in `kube-system`. Check both against the cluster before the first deployment. A network policy that selects the wrong ingress labels blocks all traffic.
+The templates describe a portal service. They assume the namespace `ahga-portal` and Traefik in `kube-system`. A public site uses its own namespace and keeps the same baseline, with its own ingress (see below). Check both against the cluster before the first deployment. A network policy that selects the wrong ingress labels blocks all traffic.
 
 The service templates describe a standard API service with a database. Create `secret.sops.yaml`, a `Secret` named after the service, with the `ahga-platform-gitops` skill, or remove it and every reference to it when the service has no secret.
 
-The templates do not cover the database itself, the certificate issuer or the backup jobs. Write them in `deploy/infrastructure/` with the same baseline.
+The templates do not cover the database itself or the backup jobs: write them in `deploy/infrastructure/` with the same baseline. The certificate issuer and the shared operators belong to `ahga-infra`.
 
 ## Baseline
 
@@ -51,13 +51,18 @@ The namespace MUST enforce the `restricted` pod security standard and deny all t
 
 ## Ingress
 
-- One host per service, TLS only, certificates issued automatically.
+- TLS only, certificates issued automatically by the cluster issuer of `ahga-infra`.
+- The portal is one host, `app.<platform-domain>`. Each API service gets the path `/api/<service>/v1`, and a strip-prefix middleware removes `/api/<service>` before the service.
 - Route only versioned public paths. Never route health, metrics or internal paths.
-- Keep the middleware order: cross-origin headers, rate limit, authentication, cookie removal. The first answers preflight requests, which carry no cookie.
+- Each route of a portal API has two rules:
+  - a rule of higher priority catches `POST`, `PUT`, `PATCH` and `DELETE` whose `Origin` is not exactly `https://app.<platform-domain>` (absent included) and refuses them;
+  - the main rule chains rate limit, authentication, cookie removal and prefix removal, in that order. Authentication runs before the prefix is removed, so that `identity` sees the original path.
+- No cross-origin middleware: the portal is one origin.
 - Three services are exceptions to the template:
-  - `identity` uses host `auth.<platform-domain>`, routes its public sign-in paths and omits the authentication and cookie removal middlewares;
-  - `web` uses host `app.<platform-domain>`, serves static files from `/` and omits the cross-origin, authentication and cookie removal middlewares;
+  - `identity` uses the path `/auth/v1`, routes only its public sign-in and administration paths, and omits the authentication and cookie removal middlewares;
+  - `web` serves static files from `/` at the lowest priority and omits the authentication and cookie removal middlewares;
   - `assistant` uses host `mcp.<platform-domain>` and its own specified authentication in place of the cookie-based one, and still removes cookies.
+- A public site uses host `<site>.<platform-domain>` in its own namespace. It never references the middlewares of the portal and never routes to a portal service.
 
 ## Availability
 

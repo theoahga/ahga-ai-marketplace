@@ -1,6 +1,6 @@
 {
   "name": "ahga-platform-plugin",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Agents and skills to build, deploy and secure the ahga platform",
   "author": {
     "name": "Theo Clere"

@@ -20,12 +20,12 @@ General development work, usable in any project.
 
 ### `ahga-platform-plugin`
 
-Building and operating the ahga platform, a self-hosted portal made of microservices on Kubernetes.
+Building and operating the ahga platform: a private portal made of microservices and public sites, self-hosted on one Kubernetes cluster and one domain.
 
 | Component | Type | Purpose |
 | --- | --- | --- |
 | `ahga-platform-architect` | Agent | Guard the platform architecture and route platform work |
-| `ahga-platform-architecture` | Skill | Architecture rules: services, authentication, data, domains |
+| `ahga-platform-architecture` | Skill | Architecture rules: portal and public sites, services, authentication, data, domains |
 | `ahga-platform-new-service` | Skill | Create a microservice with contract, tests, image and manifests |
 | `ahga-platform-kubernetes` | Skill | Hardened Kubernetes manifests, with templates |
 | `ahga-platform-gitops` | Skill | Deployment with Flux and secrets encrypted with SOPS |

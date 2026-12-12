@@ -1,0 +1,46 @@
+# Published on the single host of the portal, under /api/<service>/v1, over TLS.
+# /internal, /healthz and /metrics are never routed.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: <service>-strip-prefix
+spec:
+  stripPrefix:
+    prefixes:
+      - /api/<service>
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: <service>
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    # State-changing requests whose origin is not the web app are refused before anything else.
+    - kind: Rule
+      priority: 100
+      match: >-
+        Host(`app.${PLATFORM_DOMAIN}`) && PathPrefix(`/api/<service>/v1`) &&
+        (Method(`POST`) || Method(`PUT`) || Method(`PATCH`) || Method(`DELETE`)) &&
+        !Header(`Origin`, `https://app.${PLATFORM_DOMAIN}`)
+      middlewares:
+        - name: reject
+      services:
+        - name: <service>
+          port: http
+    # Order matters: authentication sees the original path, then the cookie and the prefix are removed.
+    - kind: Rule
+      priority: 50
+      match: Host(`app.${PLATFORM_DOMAIN}`) && PathPrefix(`/api/<service>/v1`)
+      middlewares:
+        - name: security-headers
+        - name: rate-limit
+        - name: forward-auth
+        - name: strip-cookie
+        - name: <service>-strip-prefix
+      services:
+        - name: <service>
+          port: http
+  tls:
+    secretName: app-tls

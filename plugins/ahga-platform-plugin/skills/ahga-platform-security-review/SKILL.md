@@ -17,7 +17,7 @@ Review against the `ahga-platform-architecture` skill. Report findings; change c
 ## Checklist
 
 - **Authentication:** every route checks the internal token (signature, issuer, audience, expiry, module); no route trusts a plain header; the sign-in flow checks state, nonce, PKCE and a verified email; redirects stay on the platform.
-- **Sessions and browser:** cookie attributes; session token stored hashed; sign-out and user removal revoke access; exact cross-origin list; origin check on state changes; content security policy on the web app.
+- **Sessions and browser:** `__Host-` session cookie without a `Domain` attribute; session token stored hashed; sign-out and user removal revoke access; no cross-origin headers; exact origin check on state changes; content security policy on the web app.
 - **Isolation:** every user query filters on the owner; identifiers from the request never replace the owner; tests use two users.
 - **Input:** validated at the boundary; parameterized queries; size and rate limits; imported files and external content treated as untrusted and escaped.
 - **Outbound requests:** only configured sources; user addresses validated after name resolution and redirects; timeouts and size limits.
@@ -25,4 +25,5 @@ Review against the `ahga-platform-architecture` skill. Report findings; change c
 - **Secrets and personal data:** none in the repository, history, images or logs; encrypted secret files really are encrypted.
 - **Supply chain:** lockfile committed, dependency audit, pinned base images and build actions.
 - **Cluster:** workload baseline, default-deny network, only needed flows, no public health, metrics or internal routes, as in the `ahga-platform-kubernetes` skill.
+- **Public sites:** no flow to or from the portal, no cookie with a `Domain` attribute, administration pages not reachable from the Internet, origin reachable only through its content delivery network when it has one.
 - **Recovery:** backups run, are encrypted, leave the cluster and have been restored in a test.
