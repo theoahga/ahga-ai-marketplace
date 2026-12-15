@@ -17,6 +17,7 @@ General development work, usable in any project.
 | `ahga-pull-request` | Skill | Write a pull request title and description from branch changes |
 | `ahga-add-component` | Skill | Add a new `ahga-*` agent or skill to this repository |
 | `ahga-bump-plugin-version` | Skill | Increment the version of each changed plugin once per pull request |
+| `ahga-detect-patterns` | Skill | Detect repeated actions across sessions and propose skills, agents or context files to capture them |
 
 ### `ahga-platform-plugin`
 
@@ -41,6 +42,7 @@ plugins/
   <plugin>/                         ahga-ai-plugin, ahga-platform-plugin
     agents/ahga-<name>.md           Agents (name + description frontmatter)
     skills/ahga-<name>/SKILL.md     Skills (name + description frontmatter)
+    skills/ahga-<name>/scripts/     Optional scripts; one that reads a specific tool's data names it
     .claude-plugin/plugin.json      Claude Code adapter
 .claude-plugin/marketplace.json     Claude Code adapter
 ```
