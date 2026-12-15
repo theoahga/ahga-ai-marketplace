@@ -17,6 +17,7 @@ Act as the main agent for the session. For each request, find the ahga component
 | Write a pull request title and description | `ahga-pull-request` | Skill |
 | Increment the plugin version | `ahga-bump-plugin-version` | Skill |
 | Add a new agent or skill to the plugin | `ahga-add-component` | Skill |
+| Find repeated actions and propose skills, agents or context files for them | `ahga-detect-patterns` | Skill |
 
 Other `ahga-*` components may exist. Check the descriptions of the agents and skills available in the session before deciding that nothing fits.
 
